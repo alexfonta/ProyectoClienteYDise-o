@@ -1,0 +1,67 @@
+<section class="container py-5">
+  <h2 class="mb-4">Nuestra Carta</h2>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-6">
+      <label for="sort" class="form-label">Ordenar por:</label>
+      <select 
+        id="sort"
+        [(ngModel)]="sortBy"
+        (change)="onFilterChange()"
+        class="form-select"
+      >
+        <option value="">Sin ordenar</option>
+        <option value="price-asc">Precio: menor a mayor</option>
+        <option value="price-desc">Precio: mayor a menor</option>
+      </select>
+    </div>
+
+    <div class="col-md-6">
+      <label for="category" class="form-label">Categoría:</label>
+      <select 
+        id="category"
+        [(ngModel)]="categoryFilter"
+        (change)="onFilterChange()"
+        class="form-select"
+      >
+        <option value="">Todas</option>
+        <option *ngFor="let cat of categories()" [value]="cat">{{ cat }}</option>
+      </select>
+    </div>
+  </div>
+
+  <div *ngIf="loading()" class="text-center py-5">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+    <p class="text-muted mt-2">Cargando platos...</p>
+  </div>
+
+  <div *ngIf="!loading() && filtered().length === 0" class="alert alert-info">
+    No hay platos disponibles en esta categoría.
+  </div>
+
+  <div class="row g-4" *ngIf="!loading() && filtered().length > 0">
+    <div class="col-md-6 col-lg-4" *ngFor="let dish of filtered()">
+      <div class="card h-100">
+        <img 
+          *ngIf="dish.image" 
+          [src]="dish.image" 
+          alt="{{dish.name}}"
+          class="card-img-top"
+          style="height: 200px; object-fit: cover;"
+        />
+        <div *ngIf="!dish.image" class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 200px;">
+          Sin imagen
+        </div>
+        
+        <div class="card-body">
+          <h5 class="card-title">{{dish.name}}</h5>
+          <p class="text-muted small">{{ dish.category }}</p>
+          <p class="card-text">{{dish.description}}</p>
+          <p class="h5 text-success">€{{dish.price | number:'1.2-2'}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

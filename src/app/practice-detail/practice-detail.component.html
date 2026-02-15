@@ -1,0 +1,9 @@
+<section style="padding:20px;">
+  <ng-container *ngIf="practice; else notFound">
+    <h3>{{practice.title}}</h3>
+    <p>{{practice.description}}</p>
+  </ng-container>
+  <ng-template #notFound>
+    <p>Práctica no encontrada.</p>
+  </ng-template>
+</section>

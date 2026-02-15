@@ -1,0 +1,138 @@
+<div class="usability-container" [class.open]="isOpen">
+  <button class="usability-toggle" (click)="toggleWidget()" title="Menú de Usabilidad">
+    <span class="icon">A</span>
+    <span class="label">Usabilidad</span>
+  </button>
+
+  <div class="usability-dropdown" *ngIf="isOpen" (click)="$event.stopPropagation()">
+    <button class="close-btn" (click)="closeWidget()">X</button>
+
+    <div class="section">
+      <h3>Texto</h3>
+
+      <div class="subsection">
+        <label>Tamaño de texto:</label>
+        <div class="button-group">
+          <button
+            (click)="decreaseFontSize()"
+            [class.active]="(settings$()).textSize === 'small'"
+            class="btn-size"
+            title="Disminuir tamaño"
+          >
+            A-
+          </button>
+          <button
+            (click)="normalFontSize()"
+            [class.active]="(settings$()).textSize === 'normal'"
+            class="btn-size"
+            title="Tamaño normal"
+          >
+            A
+          </button>
+          <button
+            (click)="increaseFontSize()"
+            [class.active]="(settings$()).textSize === 'large'"
+            class="btn-size"
+            title="Aumentar tamaño"
+          >
+            A+
+          </button>
+        </div>
+      </div>
+
+      <div class="subsection">
+        <label>Alineación de texto:</label>
+        <div class="button-group">
+          <button
+            (click)="alignLeft()"
+            [class.active]="(settings$()).textAlign === 'left'"
+            class="btn-align"
+            title="Alinear a izquierda"
+          >
+            ≡→
+          </button>
+          <button
+            (click)="alignCenter()"
+            [class.active]="(settings$()).textAlign === 'center'"
+            class="btn-align"
+            title="Alinear al centro"
+          >
+            ≡
+          </button>
+          <button
+            (click)="alignRight()"
+            [class.active]="(settings$()).textAlign === 'right'"
+            class="btn-align"
+            title="Alinear a derecha"
+          >
+            ←≡
+          </button>
+          <button
+            (click)="alignJustify()"
+            [class.active]="(settings$()).textAlign === 'justify'"
+            class="btn-align"
+            title="Justificar"
+          >
+            ≡≡
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <h3>Visual</h3>
+
+      <div class="subsection">
+        <button
+          (click)="toggleContrast()"
+          [class.active]="(settings$()).highContrast"
+          class="btn-toggle"
+        >
+          <span class="toggle-indicator" [class.on]="(settings$()).highContrast"></span>
+          Contraste alto
+        </button>
+      </div>
+
+      <div class="subsection">
+        <button
+          (click)="toggleImages()"
+          [class.active]="(settings$()).hideImages"
+          class="btn-toggle"
+        >
+          <span class="toggle-indicator" [class.on]="(settings$()).hideImages"></span>
+          Ocultar imágenes
+        </button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="section">
+      <h3>Orientación</h3>
+
+      <div class="subsection">
+        <button
+          (click)="toggleHighlightLinks()"
+          [class.active]="(settings$()).highlightLinks"
+          class="btn-toggle"
+        >
+          <span class="toggle-indicator" [class.on]="(settings$()).highlightLinks"></span>
+          Resaltar enlaces
+        </button>
+      </div>
+
+      <div class="subsection">
+        <button
+          (click)="togglePageStructure()"
+          [class.active]="(settings$()).showPageStructure"
+          class="btn-toggle"
+        >
+          <span class="toggle-indicator" [class.on]="(settings$()).showPageStructure"></span>
+          Mostrar estructura
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

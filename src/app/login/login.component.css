@@ -1,0 +1,10 @@
+/* login styles */
+input:disabled {
+  background: #f0f0f0;
+  cursor: not-allowed;
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}

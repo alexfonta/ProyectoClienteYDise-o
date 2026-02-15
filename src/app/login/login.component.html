@@ -1,0 +1,50 @@
+<section class="d-flex align-items-center justify-content-center py-5">
+  <div class="card" style="width: 400px;">
+    <div class="card-body">
+      <h2 class="card-title text-center mb-4">Iniciar Sesión</h2>
+      
+      <div *ngIf="error()" class="alert alert-danger">
+        {{ error() }}
+      </div>
+
+      <form (ngSubmit)="login()">
+        <div class="mb-3">
+          <label for="username" class="form-label">Usuario:</label>
+          <input 
+            id="username"
+            type="text" 
+            [(ngModel)]="username"
+            name="username"
+            [disabled]="loading()"
+            class="form-control"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label">Contraseña:</label>
+          <input 
+            id="password"
+            type="password" 
+            [(ngModel)]="password"
+            name="password"
+            [disabled]="loading()"
+            class="form-control"
+          />
+        </div>
+
+        <button 
+          type="submit" 
+          [disabled]="loading()"
+          class="btn btn-primary w-100"
+        >
+          {{ loading() ? 'Cargando...' : 'Iniciar sesión' }}
+        </button>
+      </form>
+
+      <p class="text-center text-muted mt-3 small">
+        Demo: user "chef" password "chef" <br>
+        o user "user1" password "1234"
+      </p>
+    </div>
+  </div>
+</section>

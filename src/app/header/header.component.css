@@ -1,0 +1,39 @@
+a {
+  text-decoration: none;
+}
+
+.custom-navbar {
+  background: #333;
+  border-bottom: 2px solid #666;
+  padding: 0.8rem 0;
+}
+
+.brand-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #fff;
+  letter-spacing: 1px;
+}
+
+.navbar-nav .nav-link {
+  color: #ddd !important;
+  font-weight: normal;
+  margin-left: 1.5rem;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #fff;
+}
+
+.nav-item .btn-danger {
+  background-color: #d9534f;
+  border: 1px solid #999;
+}
+
+.nav-item .btn-danger:hover {
+  background-color: #c9302c;
+}
+
+.text-light {
+  margin-right: 1rem;
+}

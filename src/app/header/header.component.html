@@ -1,0 +1,25 @@
+<nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+  <div class="container-fluid">
+    <a routerLink="/home" class="navbar-brand brand-title">Restaurante Fontanet</a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <div class="navbar-nav ms-auto">
+        <a routerLink="/menu" class="nav-link">Carta</a>
+        <a *ngIf="auth.isChef()" routerLink="/admin" class="nav-link">Gestión</a>
+        
+        <div *ngIf="!auth.isLoggedIn()" class="nav-item">
+          <a routerLink="/login" class="nav-link">Iniciar sesión</a>
+        </div>
+        
+        <div *ngIf="auth.isLoggedIn()" class="nav-item d-flex gap-2 align-items-center">
+          <span class="text-light">{{ auth.currentUser()?.username }}</span>
+          <button (click)="logout()" class="btn btn-sm btn-danger">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,56 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "username": "chef",
+      "password": "chef",
+      "email": "chef@test.com",
+      "role": "chef"
+    },
+    {
+      "id": "2",
+      "username": "user1",
+      "password": "1234",
+      "email": "user1@test.com",
+      "role": "user"
+    }
+  ],
+  "dishes": [
+    {
+      "id": "1",
+      "name": "Ensalada de tomate",
+      "description": "Ensalada de tomate con aceite de oliva virgen extra",
+      "price": 5.5,
+      "category": "entrantes",
+      "image": "/assets/Ensalada.png",
+      "enabled": true
+    },
+    {
+      "id": "2",
+      "name": "Filete de res",
+      "description": "Filete de res a la parrilla con chimichurri",
+      "price": 18.5,
+      "category": "platos principales",
+      "image": "/assets/Filete.png",
+      "enabled": true
+    },
+    {
+      "id": "3",
+      "name": "Postre de chocolate",
+      "description": "Brownie de chocolate con helado de vainilla",
+      "price": 7,
+      "category": "postres",
+      "image": "/assets/postreChocolate.png",
+      "enabled": true
+    },
+    {
+      "id": "4",
+      "name": "Agua mineral",
+      "description": "Agua mineral con gas o sin gas",
+      "price": 2,
+      "category": "bebidas",
+      "image": "/assets/aguaMineral.png",
+      "enabled": true
+    }
+  ]
+}

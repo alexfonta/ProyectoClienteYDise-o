@@ -1,0 +1,135 @@
+<section class="container py-5">
+  <h2 class="mb-4">Gestión de Platos</h2>
+
+  <div *ngIf="message()" class="alert alert-success">
+    {{ message() }}
+  </div>
+
+  <div class="row g-4">
+    <!-- Formulario -->
+    <div class="col-lg-4">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0">{{ editingId() ? 'Editar Plato' : 'Nuevo Plato' }}</h5>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="form" (ngSubmit)="saveDish()">
+            <div class="mb-3">
+              <label for="name" class="form-label">Nombre:</label>
+              <input id="name" formControlName="name" class="form-control" />
+              <small class="text-danger d-block" *ngIf="form.get('name')?.invalid && form.get('name')?.touched">
+                Requerido, máximo 50 caracteres
+              </small>
+            </div>
+
+            <div class="mb-3">
+              <label for="desc" class="form-label">Descripción:</label>
+              <textarea id="desc" formControlName="description" class="form-control" rows="3"></textarea>
+              <small class="text-danger d-block" *ngIf="form.get('description')?.invalid && form.get('description')?.touched">
+                Requerido, máximo 200 caracteres
+              </small>
+            </div>
+
+            <div class="mb-3">
+              <label for="price" class="form-label">Precio:</label>
+              <input id="price" type="number" formControlName="price" step="0.01" class="form-control" />
+              <small class="text-danger d-block" *ngIf="form.get('price')?.invalid && form.get('price')?.touched">
+                Número válido requerido
+              </small>
+            </div>
+
+            <div class="mb-3">
+              <label for="cat" class="form-label">Categoría:</label>
+              <input id="cat" formControlName="category" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+              <label for="img" class="form-label">Imagen URL:</label>
+              <input id="img" formControlName="image" class="form-control" />
+            </div>
+
+            <div class="mb-3">
+              <div class="form-check">
+                <input id="enabled" type="checkbox" formControlName="enabled" class="form-check-input" />
+                <label for="enabled" class="form-check-label">Habilitado</label>
+              </div>
+            </div>
+
+            <button type="submit" [disabled]="!form.valid || loading()" class="btn btn-primary w-100">
+              {{ loading() ? 'Guardando...' : 'Guardar' }}
+            </button>
+            
+            <button 
+              *ngIf="editingId()"
+              type="button" 
+              (click)="cancelEdit()" 
+              class="btn btn-secondary w-100 mt-2"
+            >
+              Cancelar
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lista de platos -->
+    <div class="col-lg-8">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0">Platos ({{ dishes().length }})</h5>
+        </div>
+        <div class="card-body">
+          <div *ngIf="loading()" class="text-center py-5">
+            <div class="spinner-border" role="status">
+              <span class="visually-hidden">Cargando...</span>
+            </div>
+          </div>
+
+          <div class="table-responsive" *ngIf="!loading()">
+            <table class="table table-hover">
+              <thead class="table-light">
+                <tr>
+                  <th>Nombre</th>
+                  <th>Precio</th>
+                  <th>Categoría</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let dish of dishes()" [class.table-light]="!dish.enabled">
+                  <td>{{ dish.name }}</td>
+                  <td>€{{dish.price | number:'1.2-2'}}</td>
+                  <td>{{ dish.category }}</td>
+                  <td>
+                    <button 
+                      (click)="toggleDish(dish.id, dish.enabled)"
+                      [class]="'badge ' + (dish.enabled ? 'bg-success' : 'bg-danger')"
+                      style="cursor: pointer; border: none;"
+                    >
+                      {{ dish.enabled ? 'Habilitado' : 'Deshabilitado' }}
+                    </button>
+                  </td>
+                  <td>
+                    <button 
+                      (click)="editDish(dish)"
+                      class="btn btn-sm btn-primary me-2"
+                    >
+                      Editar
+                    </button>
+                    <button 
+                      (click)="deleteDish(dish.id)"
+                      class="btn btn-sm btn-danger"
+                    >
+                      Eliminar
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
