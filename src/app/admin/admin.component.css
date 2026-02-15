@@ -1,0 +1,19 @@
+/* admin styles */
+input, textarea {
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+table {
+  font-size: 14px;
+}
+
+th {
+  font-weight: bold;
+  background: #f0f0f0;
+}

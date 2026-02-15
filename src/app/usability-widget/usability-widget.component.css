@@ -1,0 +1,196 @@
+.usability-container {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 1000;
+}
+
+.usability-toggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 15px;
+  background: #333;
+  color: white;
+  border: 2px solid #666;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 11px;
+  min-width: 70px;
+}
+
+.usability-toggle:hover {
+  background: #444;
+}
+
+.usability-toggle .icon {
+  font-size: 18px;
+}
+
+.usability-dropdown {
+  position: absolute;
+  bottom: 90px;
+  left: 0;
+  background: #f5f5f5;
+  border: 2px solid #999;
+  border-radius: 3px;
+  width: 280px;
+  max-height: 500px;
+  overflow-y: auto;
+  padding: 15px;
+}
+
+@keyframes slideUp {
+  from { display: none; }
+  to { display: block; }
+}
+
+.close-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #ddd;
+  border: 1px solid #999;
+  font-size: 16px;
+  padding: 2px 6px;
+  cursor: pointer;
+  color: #000;
+}
+
+.close-btn:hover {
+  background: #ccc;
+}
+
+.section {
+  margin-bottom: 10px;
+}
+
+.section h3 {
+  margin: 0 0 10px 0;
+  font-size: 12px;
+  color: #000;
+  font-weight: bold;
+}
+
+.subsection {
+  margin-bottom: 8px;
+}
+
+.subsection label {
+  display: block;
+  font-size: 11px;
+  color: #333;
+  margin-bottom: 5px;
+  font-weight: normal;
+}
+
+.button-group {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.btn-size,
+.btn-align {
+  flex: 1;
+  min-width: 40px;
+  padding: 6px 8px;
+  border: 1px solid #999;
+  background: #ddd;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: normal;
+  color: #000;
+}
+
+.btn-size:hover,
+.btn-align:hover {
+  background: #ccc;
+}
+
+.btn-size.active,
+.btn-align.active {
+  background: #666;
+  color: white;
+  border-color: #333;
+}
+
+.btn-toggle {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #999;
+  background: #ddd;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: normal;
+  color: #000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  margin-bottom: 5px;
+}
+
+.btn-toggle:hover {
+  background: #ccc;
+}
+
+.btn-toggle.active {
+  background: #666;
+  color: white;
+}
+
+.toggle-indicator {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 1px;
+  background: #ccc;
+  border: 1px solid #999;
+}
+
+.toggle-indicator.on {
+  background: #333;
+  color: white;
+}
+
+.toggle-indicator.on::after {
+  content: 'X';
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.divider {
+  height: 1px;
+  background: #999;
+  margin: 10px 0;
+}
+
+.usability-dropdown::-webkit-scrollbar {
+  width: 8px;
+}
+
+.usability-dropdown::-webkit-scrollbar-track {
+  background: #eee;
+}
+
+.usability-dropdown::-webkit-scrollbar-thumb {
+  background: #999;
+}
+
+.usability-dropdown::-webkit-scrollbar-thumb:hover {
+  background: #666;
+}
+
+@media (max-width: 480px) {
+  .usability-dropdown {
+    width: 250px;
+    bottom: 80px;
+  }
+}

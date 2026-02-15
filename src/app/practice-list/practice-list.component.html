@@ -1,0 +1,8 @@
+<section style="padding:20px;">
+  <h3>Lista de prácticas</h3>
+  <ul>
+    <li *ngFor="let p of practices">
+      <a [routerLink]="['/practices', p.id]">{{p.title}}</a>
+    </li>
+  </ul>
+</section>
